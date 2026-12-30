@@ -1,371 +1,153 @@
 # NEXUS — Autonomous Business Operations Engine
 
-**An AI-powered, backend-only platform for business intelligence, risk assessment, deterministic policy decisions, and future workflow orchestration.**
+**An API-first backend system for intelligent business event analysis, deterministic policy evaluation, and AI-assisted operational decision support.**
 
-NEXUS transforms business events into structured intelligence, evaluates business policies, and provides actionable recommendations through an API-first architecture.
+[![Python](https://img.shields.io/badge/Python-3.11-blue)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/Framework-FastAPI-009688)](https://fastapi.tiangolo.com/)
+[![Deployment](https://img.shields.io/badge/Deployment-Render-purple)](https://render.com/)
 
-AI recommendations are strictly **advisory**. They never independently authorize payments, suspend accounts, or execute sensitive operations. Deterministic policy authorization and human oversight remain separate from AI analysis.
+## Live Application
 
----
+- **Production API:** https://nexus-platform-phase-1.onrender.com
+- **Interactive API Documentation:** https://nexus-platform-phase-1.onrender.com/docs
+- **Health Check:** https://nexus-platform-phase-1.onrender.com/api/v1/health
 
-## Current Development Status
+## Overview
 
-**Current milestone: Phase 3.1 — Deterministic Policy Evaluation Engine**
+NEXUS is a backend engineering project designed to explore how business systems can process operational events, evaluate them against deterministic policies, and use AI to provide structured decision support.
 
-| Component | Status |
-|---|---|
-| FastAPI backend foundation | Complete |
-| AI intelligence engine | Complete |
-| Groq live AI integration | Verified |
-| OpenAI provider integration | Implemented |
-| Mock AI provider | Complete |
-| Strict AI response validation | Complete |
-| Deterministic policy engine | Complete |
-| In-memory policy storage | Implemented |
-| Authentication & RBAC | Planned |
-| PostgreSQL persistence | Planned |
-| Human approval workflows | Planned |
-| Background job processing | Planned |
-| Controlled action execution | Planned |
-| Third-party integrations | Planned |
+The system separates policy evaluation from AI-generated recommendations. AI is advisory and does not independently execute sensitive business operations.
 
-## Core Capabilities
+## Key Engineering Areas
 
-### 1. AI Intelligence Engine
-- Processes structured business events.
-- Classifies incoming events.
-- Identifies potential operational and financial risks.
-- Generates recommendations and explanations.
-- Returns structured, validated AI responses.
-
-### 2. AI Provider Architecture
-- Provider-independent asynchronous AI interface.
-- Groq integration using the OpenAI-compatible API.
-- OpenAI provider implementation.
-- Deterministic mock provider for testing.
-- Centralized provider configuration and error handling.
-
-### 3. Risk Assessment
-- Risk levels and numerical risk scores.
-- Confidence scores.
-- Identified risk indicators.
-- Supporting evidence.
-- Advisory recommendations.
-
-### 4. Deterministic Policy Engine
-- Configurable business policies.
-- Allowlisted conditions and operators.
+- REST API development with FastAPI.
+- API versioning and structured request validation.
+- AI provider integration architecture.
+- Configurable AI provider selection.
 - Deterministic policy evaluation.
-- Severity-first conflict resolution.
-- Explicit priority handling.
-- Safe default when no policy matches.
-- No dynamic code execution or automatic sensitive actions.
-
-### 5. Backend Reliability
-- Pydantic schema validation.
-- Controlled retry handling.
-- Request ID tracking.
-- Structured error responses.
-- Payload size restrictions.
-- Automated unit and integration tests.
-
----
+- Structured business event analysis.
+- Error handling and API health monitoring.
+- Production deployment using Render.
 
 ## Architecture
 
-```text
-NEXUS/
-│
-├── app/
-│   ├── api/
-│   │   ├── routes/
-│   │   │   ├── health.py
-│   │   │   ├── system.py
-│   │   │   ├── intelligence.py
-│   │   │   └── policies.py
-│   │   └── router.py
-│   │
-│   ├── core/
-│   │   ├── config.py
-│   │   └── logging.py
-│   │
-│   ├── exceptions/
-│   │   └── ai_exceptions.py
-│   │
-│   ├── schemas/
-│   │   ├── intelligence.py
-│   │   └── policy.py
-│   │
-│   ├── services/
-│   │   ├── intelligence.py
-│   │   ├── policy_engine.py
-│   │   ├── policy_store.py
-│   │   ├── prompts/
-│   │   │   └── intelligence.py
-│   │   └── providers/
-│   │       ├── base.py
-│   │       ├── mock.py
-│   │       ├── openai.py
-│   │       └── groq.py
-│   │
-│   └── main.py
-│
-├── tests/
-│   ├── unit/
-│   ├── integration/
-│   ├── conftest.py
-│   └── test_health.py
-│
-├── docs/
-├── .env.example
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
+The system is organized around these responsibilities:
 
-*Architecture reflects the implemented project structure; additional modules may be introduced as development progresses.*
+1. **API Layer:** Receives and validates business event requests.
+2. **Intelligence Layer:** Coordinates analysis and AI-assisted recommendations.
+3. **Policy Layer:** Applies deterministic business rules.
+4. **Provider Layer:** Handles supported AI provider integrations.
+5. **Response Layer:** Returns structured analysis results.
 
----
+See `docs/architecture.md` for the detailed architecture.
 
-## Technology Stack
+## Main API Endpoints
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| FastAPI | REST API framework |
-| Pydantic | Data validation and schemas |
-| Groq | Live AI inference |
-| OpenAI SDK | AI provider integration |
-| Pytest | Automated testing |
-| Ruff | Linting and formatting |
-| Uvicorn | ASGI application server |
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Python 3.11 or compatible version supported by project dependencies.
-- Git.
-- PowerShell (Windows).
-- Groq API key for live AI analysis.
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/nexus-platform.git
-cd nexus-platform
-```
-
-### 2. Create a Virtual Environment
-
-```powershell
-py -3.11 -m venv .venv
-```
-
-### 3. Activate the Environment
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-### 4. Install Dependencies
-
-```powershell
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### 5. Configure Environment Variables
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Configure your local `.env` file:
-
-```env
-AI_PROVIDER=groq
-GROQ_API_KEY=your-groq-api-key
-GROQ_MODEL=openai/gpt-oss-120b
-```
-
-**Security:** Never commit `.env` or expose API keys in source code, screenshots, or public repositories.
-
-### 6. Start the Server
-
-```powershell
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
-```
-
-### 7. Access API Documentation
-
-- Swagger UI: http://127.0.0.1:8000/docs
-- ReDoc: http://127.0.0.1:8000/redoc
-
----
-
-## API Endpoints
-
-### Intelligence
-
-| Method | Endpoint | Description |
+| Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/api/v1/intelligence/health` | AI provider health |
-| GET | `/api/v1/intelligence/providers` | Available AI providers |
+| GET | `/api/v1/health` | Application health check |
 | POST | `/api/v1/intelligence/analyze` | Analyze a business event |
+| GET | `/docs` | Interactive API documentation |
 
-### Policy Engine
+Check the live Swagger documentation for the complete endpoint list and request schemas.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/v1/policies` | List policies |
-| GET | `/api/v1/policies/{policy_id}` | Retrieve a policy |
-| POST | `/api/v1/policies` | Create a policy |
-| POST | `/api/v1/policies/evaluate` | Evaluate applicable policies |
+## Example Request
 
-### System
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/v1/health` | Application health |
-| GET | `/api/v1/system` | System information |
-
----
-
-## Example: Business Event Analysis
-
-### Request
+`POST /api/v1/intelligence/analyze`
 
 ```json
 {
-  "event_id": "nexus-live-001",
+  "event_id": "nexus-production-001",
   "event_type": "order.created",
   "payload": {
     "amount": 850000,
     "currency": "NGN",
-    "payment_status": "pending",
-    "customer_age_days": 2
+    "status": "pending",
+    "customer_type": "enterprise"
   }
 }
 ```
 
-### Example Live AI Response
+## Run Locally
 
-```json
-{
-  "event_id": "nexus-live-001",
-  "classification": "order_activity",
-  "risk_level": "high",
-  "risk_score": 80,
-  "confidence_score": 0.92,
-  "recommendation": "manual_review",
-  "identified_risks": [
-    "large_amount",
-    "new_customer",
-    "pending_payment"
-  ],
-  "provider": "groq",
-  "model": "openai/gpt-oss-120b"
-}
+### Requirements
+
+- Python 3.11+
+- pip
+
+### Installation
+
+```bash
+git clone https://github.com/TheIntrovert-dev/nexus-platform-phase-1.git
+
+cd nexus-platform-phase-1
+
+python -m venv .venv
 ```
 
-*Illustrative excerpt from a successfully tested live response. AI assessments are not proof of fraud or guarantees of prediction accuracy.*
+Activate the environment:
 
----
+**Windows**
 
-## Testing and Code Quality
-
-NEXUS includes automated unit and integration tests.
-
-Run tests:
-
-```powershell
-python -m pytest -q
+```bash
+.venv\Scripts\activate
 ```
 
-Run linting:
+Install dependencies:
 
-```powershell
-python -m ruff check .
+```bash
+pip install -r requirements.txt
 ```
 
-Check formatting:
+Create your environment file from `.env.example`, then configure the required variables and provider credentials.
 
-```powershell
-python -m ruff format --check .
+Start the application:
+
+```bash
+uvicorn app.main:app --reload
 ```
 
-**Latest reported verification:**
-- 65 tests passed.
-- Ruff checks passed.
-- 48 files passed formatting checks.
-- Live Groq integration successfully verified.
+Open:
 
-Automated tests use the mock provider and isolated configuration to avoid unintended live API calls.
+`http://127.0.0.1:8000/docs`
 
----
+## Configuration
 
-## Security Principles
+Configuration is managed through environment variables.
 
-NEXUS is designed around the following principles:
+See `.env.example` for the variables supported by this project.
 
-- AI output is untrusted until validated.
-- AI recommendations cannot authorize sensitive actions.
-- Policy evaluation is deterministic.
-- Business rules use explicit condition and operator allowlists.
-- Prompt injection defenses protect AI analysis.
-- Sensitive configuration is managed through environment variables.
-- Request tracking supports operational traceability.
-- Human authorization will govern sensitive execution workflows.
+Never commit API keys, passwords, tokens, or production credentials.
 
----
+## Deployment
 
-## Current Limitations
+The application is deployed on Render using:
 
-- Policy definitions are stored in memory and reset when the application restarts.
-- Authentication and role-based access control are not implemented yet.
-- PostgreSQL persistence is not implemented yet.
-- Redis and background workers are not implemented yet.
-- Human approval workflows are not implemented yet.
-- Actual third-party business actions and integrations are not implemented yet.
+- Python runtime
+- `pip install -r requirements.txt`
+- Uvicorn application server
+- Render-provided `$PORT`
+- `/api/v1/health` health-check endpoint
 
-These are planned development areas, not existing capabilities.
+## Engineering Considerations
 
----
+NEXUS explores the separation of deterministic business policies and probabilistic AI recommendations.
 
-## Development Roadmap
+The AI component is designed for advisory use. Sensitive operational decisions should remain subject to deterministic rules and appropriate authorization.
 
-| Phase | Objective | Status |
-|---|---|---|
-| Phase 1 | Backend Foundation | Complete |
-| Phase 2 | AI Intelligence Engine | Complete |
-| Phase 2.5 | Live Groq Integration | Verified |
-| Phase 3.1 | Deterministic Policy Engine | Complete |
-| Phase 3.2 | Authentication & RBAC | Planned |
-| Phase 3.3 | Human Approval Workflows | Planned |
-| Phase 3.4 | PostgreSQL Persistence & Audit | Planned |
-| Phase 4 | Workflow Orchestration | Planned |
-| Phase 5 | Background Processing & Redis | Planned |
-| Phase 6 | Controlled Action Execution | Planned |
-| Phase 7 | External Business Integrations | Planned |
-| Phase 8 | Observability, Reliability & Scaling | Planned |
+## Project Status
+
+The API is deployed and its application health endpoint is responding successfully.
+
+AI-provider behavior and individual business-analysis scenarios should be verified through the live API before being considered fully validated.
+
+## Author
+
+**Awopejo Samuel Opemipo**
+
+Backend & AI Engineer  
+GitHub: https://github.com/TheIntrovert-dev
 
 ---
 
-## Project Philosophy
-
-**Intelligence without control is dangerous. Automation without accountability is unreliable.**
-
-NEXUS is being developed around the separation of AI intelligence, deterministic authorization, human oversight, and auditable execution.
-
-The long-term objective is to build an extensible business operations engine capable of helping organizations understand events, make controlled decisions, and orchestrate reliable workflows.
-
----
-
-## License
-
-License information will be added before public distribution.
-
-**NEXUS — Intelligence. Decisions. Controlled Execution.**
+*Built as a practical exploration of backend architecture, API engineering, AI integration, and business decision-support systems.*
